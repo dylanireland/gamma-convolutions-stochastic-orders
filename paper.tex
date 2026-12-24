@@ -1,0 +1,514 @@
+% Two questions of Kochar and Xu on weighted sums of gamma variables. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two questions of Kochar and Xu on weighted sums of gamma variables}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\PP}{\mathrm P}
+\newcommand{\EE}{\mathrm E}
+\newcommand{\ls}{\le_{\ast}}
+\newcommand{\lrs}{\le_{\mathrm{RS}}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Weighted sums of gamma variables]{Two questions of Kochar and Xu on weighted sums of gamma variables}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{60E15, 62E10}
+\keywords{gamma distribution, convolution, right spread order, excess wealth order, star order, majorization}
+
+\begin{document}
+
+\begin{abstract}
+Let $X_1,\dots,X_n$ be independent gamma variables with common shape $a$ and scale $1$. Kochar and Xu compared the sums
+$\theta_1X_1+\dots+\theta_nX_n$ for different weights. For $n=2$ and $a\ge1$ they proved that the right spread order
+(excess wealth order) holds exactly if one weight vector weakly submajorizes the other, and they asked about $0<a<1$,
+where $a=1/2$ is the case of squares of normal variables. For $n=2$ and all $a$ they proved that majorization of the
+weights implies the star order, and they asked about $n\ge3$. Both answers are no. For every $0<a<1$ and $0<s<t<1$ the
+weights $(t,1)$ weakly submajorize $(s,1)$, but the right spread function of the sum with the larger weights is smaller
+for $p$ near $1$. For $t=1$ the order holds again. For every $n\ge3$ and every $a>0$ the weights $(30,10,1,\dots,1)$
+majorize $(20,20,1,\dots,1)$, but the star order does not hold. For $a<1$ this follows already from a theorem of Yu
+(2017). For $a\ge1$, in particular for exponential variables, we found no earlier answer. We also describe what remains
+true.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The two orders}
+
+Let $X$ be a positive random variable whose distribution function $F$ is continuous and strictly increasing on an
+interval $(0,c)$ with $\PP(X<c)=1$, where $c=\infty$ is allowed. Its quantiles are $F^{-1}(p)$, $0<p<1$. The function
+\[
+  W_X(p)=\int_{F^{-1}(p)}^\infty\PP(X>x)\,dx=\EE\bigl(X-F^{-1}(p)\bigr)_+\qquad(0<p<1)
+\]
+is called the \emph{right spread function} or \emph{excess wealth function} of $X$. It was introduced in \cite{FKM} and
+in \cite{SS}. We say that $X$ is smaller than $Y$ in the \emph{right spread order}, $X\lrs Y$, if $W_X(p)\le W_Y(p)$ for
+all $p$. For example, an exponential variable with mean $\mu$ has $W(p)=\mu(1-p)$. So exponential variables are ordered by
+their means.
+
+Let $G$ be the distribution function of $Y$. We say that $X$ is smaller than $Y$ in the \emph{star order}, $X\ls Y$, if
+the quotient $G^{-1}(u)/F^{-1}(u)$ of the quantiles is a nondecreasing function of $u\in(0,1)$. Then $Y$ is more skewed
+than $X$. This order does not change if $X$ or $Y$ is multiplied by a positive number. For example, if $X$ is uniform on
+$(0,1)$ and $Y$ is exponential with mean $1$, the quotient is $-\log(1-u)/u=1+\frac12u+\frac13u^2+\cdots$, so $X\ls Y$.
+In other words, $X\ls Y$ means that for every $c>0$
+\begin{equation}\label{eq:cross}
+  \text{the difference $F(x)-G(cx)$ changes its sign at most once as $x$ increases, and then from $-$ to $+$.}
+\end{equation}
+The two orders are connected: if $X\ls Y$, then
+\begin{equation}\label{eq:FKM}
+  X\lrs Y\quad\text{if and only if}\quad\EE X\le\EE Y,
+\end{equation}
+see \cite[Theorem 4.3]{FKM}.
+
+Finally, let $x$ and $y$ be vectors of $n$ positive numbers. If for every $k\le n$ the sum of the $k$ largest entries of
+$x$ is at least the sum of the $k$ largest entries of $y$, then $x$ \emph{weakly submajorizes} $y$. If moreover the sums
+of all entries are equal, then $x$ \emph{majorizes} $y$. So $(3,1)$ majorizes $(2,2)$, and $(3,2)$ weakly submajorizes
+$(3,1)$ without majorizing it.
+
+\subsection{The questions}
+
+Let $X_1,X_2,\dots$ be independent gamma variables with common shape $a>0$ and scale $1$, that is, with the density
+$x^{a-1}e^{-x}/\Gamma(a)$ for $x>0$. For a vector $\theta=(\theta_1,\dots,\theta_n)$ of positive scales let
+$S_\theta=\theta_1X_1+\dots+\theta_nX_n$. Kochar and Xu proved in \cite{KX11}:
+\begin{enumerate}
+\item[(A)] Let $n=2$ and $a\ge1$. Then $S_\eta\lrs S_\theta$ if and only if $\theta$ weakly submajorizes $\eta$
+\cite[Theorem 4.1]{KX11}.
+\item[(B)] Let $n=2$ and $a>0$. If $\theta$ majorizes $\eta$, then $S_\eta\ls S_\theta$ \cite[Theorem 3.6]{KX11}.
+\end{enumerate}
+In \cite{KX11} the number $\lambda$ in $e^{-\lambda x}$ is called a scale parameter. All statements here are about the
+scales $\theta=1/\lambda$. In this language the reciprocal majorization of \cite{KX11} is weak submajorization.
+
+The concluding remarks of \cite{KX11} contain two questions about these theorems. The first is
+\textquotedblleft whether Theorem 4.1 is true for the case of $0<a<1$\textquotedblright. The authors point to $a=1/2$,
+where $2X_i$ is the square of a standard normal variable. The second is whether (B) can be extended to $n\ge3$. For
+exponential variables, $a=1$, it had been called an open problem in \cite[Section 5]{KX10}.
+
+\subsection{The answers}
+
+We allow two different shapes in the first theorem, since the proof is the same.
+
+\begin{theorem}\label{thm:spread}
+Let $X_1$ and $X_2$ be independent gamma variables with scale $1$ and shapes $a_1>0$ and $a_2>0$. For $0\le t\le1$ let
+$W_t$ be the right spread function of $S_t=tX_1+X_2$. Let $0\le s<t\le1$.
+\begin{enumerate}
+\item[(a)] If $a_2\ge1$ or $t=1$, then $S_s\lrs S_t$.
+\item[(b)] If $a_2<1$ and $t<1$, then there is a number $p_0<1$ such that $W_t(p)<W_s(p)$ for all $p\in(p_0,1)$. In
+particular, $S_s\lrs S_t$ is false.
+\end{enumerate}
+\end{theorem}
+
+For $a_1=a_2=a<1$ this answers the first question: $(t,1)$ weakly submajorizes $(s,1)$, but the order fails, for every $a$
+in $(0,1)$ and for all $0<s<t<1$. The mean of $S_t$ is larger than the mean of $S_s$, so the order does not hold in the other
+direction either. By continuity the failure persists if the larger scales of the two vectors differ a little, and if small
+scales are added to both vectors. The precise condition for $n=2$ is as follows.
+
+\begin{corollary}\label{cor:exact}
+Let $0<a<1$, and let $x_1\le x_2$ and $y_1\le y_2$ be positive scales. Put $s=y_1/y_2$ and $t=x_1/x_2$.
+\begin{enumerate}
+\item[(a)] If $t\le s$, then $S_y\lrs S_x$ if and only if $y_1+y_2\le x_1+x_2$.
+\item[(b)] If $s<t=1$, then $S_y\lrs S_x$ if and only if $y_2\le x_2$.
+\item[(c)] If $s<t<1$, then $S_y\lrs S_x$ if and only if $K(s,t)\,y_2\le x_2$, where $K(s,t)=\sup_{0<p<1}W_s(p)/W_t(p)$. Here
+$1<K(s,t)<\infty$. This number also depends on $a$.
+\end{enumerate}
+\end{corollary}
+
+For $a\ge1$ the number $K(s,t)$ is $1$. Table~\ref{tab:K} in Section~\ref{sec:spread} shows that it is only a little larger
+than $1$ for $a<1$.
+
+\begin{theorem}\label{thm:star}
+Let $n\ge3$ and $a>0$, and let $\theta=(30,10,1,\dots,1)$ and $\eta=(20,20,1,\dots,1)$ with $n-2$ entries $1$. Then $\theta$
+majorizes $\eta$, but $S_\eta\ls S_\theta$ is false.
+\end{theorem}
+
+\subsection{What was known}\label{sec:known}
+
+The first question may look as if it had been answered with yes. A remark in \cite[p.~402]{KX12}, repeated in
+\cite[Remark 4.5.3]{KK}, says that Lemma 4.1 of \cite{KX12} removes the restriction on the shapes from a theorem of Zhao
+\cite[Theorem 4.5]{Zhao}, quoted there, which is the \emph{if} part of (A) for shapes $1\le a_1\le a_2$. The lemma is correct for all shapes. But
+it is about vectors for which the quotient of the larger and the smaller scale is at least as large for $\theta$ as for
+$\eta$. Weak submajorization does not imply this, as $\theta=(2,4)$ and $\eta=(1,4)$ show, and Theorem~\ref{thm:spread} shows that
+the restriction cannot be dropped for such vectors. Proposition~\ref{prop:weak} says how far it can be weakened.
+
+The second question has a variant with the rates $1/\theta_i$ in place of the scales. For $n=2$ majorization of the rates
+also implies the star order \cite[Theorem 3.3]{KX11}. For $n=3$ and $a=1$ it does not, by \cite[Example 3.4]{KX11}: for the
+rates $(0.2,1,9)$ and $(0.2,4,6)$ the coefficients of variation are in the wrong order. Another shape $a$ only
+divides their squares by $a$, so this example works for every shape.
+
+For the scales, a closely related problem was solved by Yu \cite{Yu17}. Diaconis and Perlman \cite{DP} had conjectured that
+the distribution functions of $S_\eta$ and $S_\theta$ cross exactly once if $\theta$ majorizes $\eta$ and is not a
+permutation of it. This is about the number $c=1$ in \eqref{eq:cross}. Yu proved the conjecture for $a\ge1$. For every
+$a<1$ Yu found vectors with $n=3$, and hence also with $n>3$, whose distribution functions cross at least three times. So for
+$a<1$ the second question is answered by \cite[Theorem 2]{Yu17}. A preprint of Eriksson \cite{Er} of 24 December 2026
+continues this for $0<a<1$, again for $c=1$ only: the two distribution functions cross at most $4n-5$ times, and for $n=3$ the
+largest possible number of crossings is exactly three. For $a\ge1$, and in particular for exponential
+variables, we found no answer in the literature. By Yu's theorem the star order can then fail only for some $c\ne1$. The
+example in Theorem~\ref{thm:star} serves for all shapes at once, and the proof is short.
+
+\section{The right spread order}\label{sec:spread}
+
+In this section $X_1$ and $X_2$ have shapes $a_1$ and $a_2$, $b=a_1+a_2$, and $q_t(p)$ is the $p$-quantile of $S_t$. For
+$\kappa\ge0$ let $U_\kappa$ be a random variable in $(0,1)$ with a density proportional to
+$u^{a_1-1}(1-u)^{a_2-1}e^{-\kappa u}$, and let
+\[
+  \varphi(\kappa)=\kappa\,\EE U_\kappa .
+\]
+
+\begin{lemma}\label{lem:phi}
+We have $\varphi(0)=0$, $\varphi'(0)=a_1/b$, $\varphi(\kappa)\to a_1$ as $\kappa\to\infty$, and
+\begin{equation}\label{eq:ode}
+  \kappa\varphi'=\varphi(\varphi+1-b)-\kappa(\varphi-a_1)\qquad(\kappa>0).
+\end{equation}
+If $a_2\ge1$, then $\varphi'>0$ on $(0,\infty)$. If $a_2<1$, then there is a number $\kappa^*>0$ such that $\varphi'>0$ on
+$(0,\kappa^*)$ and $\varphi'<0$ on $(\kappa^*,\infty)$.
+\end{lemma}
+
+\begin{proof}
+The first two statements hold because $\EE U_0=a_1/b$. The variable $\kappa U_\kappa$ has a density proportional to
+$y^{a_1-1}(1-y/\kappa)^{a_2-1}e^{-y}$ on $(0,\kappa)$. On $(0,\kappa/2)$ the second factor is bounded and tends to $1$ as
+$\kappa\to\infty$. The integrals of this function and of its product with $y$ over $(\kappa/2,\kappa)$ are at most
+a constant times $e^{-\kappa/2}$ times a power of $\kappa$. So $\varphi(\kappa)=\EE(\kappa U_\kappa)$ tends to the mean $a_1$ of a gamma variable
+with shape $a_1$.
+
+Let $\mu=\EE U_\kappa$. Then $\mu'=\mu^2-\EE U_\kappa^2$. The integral of the derivative of $u^{a_1}(1-u)^{a_2}e^{-\kappa u}$ over
+$(0,1)$ is $0$, and this says that $\kappa\,\EE U_\kappa^2=(b+\kappa)\mu-a_1$. Hence
+\[
+  \kappa\varphi'=\kappa\mu+\kappa^2\mu'=\varphi+\varphi^2-\kappa\bigl((b+\kappa)\mu-a_1\bigr)
+  =\varphi+\varphi^2-(b+\kappa)\varphi+\kappa a_1 ,
+\]
+which is \eqref{eq:ode}. We read off from \eqref{eq:ode}, and from its derivative, that for $\kappa>0$
+\begin{align}
+  \varphi(\kappa)=a_1\quad&\text{implies}\quad\kappa\varphi'(\kappa)=a_1(1-a_2),\label{eq:level}\\
+  \varphi'(\kappa)=0\quad&\text{implies}\quad\kappa\varphi''(\kappa)=a_1-\varphi(\kappa).\label{eq:turn}
+\end{align}
+By \eqref{eq:turn} a zero of $\varphi'$ is a strict local minimum of $\varphi$ where $\varphi<a_1$, and a strict local maximum
+where $\varphi>a_1$.
+
+Let $a_2\ge1$. We claim that $\varphi<a_1$ on $(0,\infty)$. Otherwise let $\kappa_1$ be the first point with
+$\varphi(\kappa_1)=a_1$. Then $\varphi'(\kappa_1)\ge0$, so $a_2=1$ by \eqref{eq:level}. But for $a_2=1$ the constant function
+$a_1$ solves \eqref{eq:ode}, and by uniqueness $\varphi$ would be constant, which it is not. So every zero of $\varphi'$ is a strict local
+minimum of $\varphi$. Since $\varphi'>0$ near $0$, there cannot be a first zero.
+
+Let $a_2<1$. By \eqref{eq:level} $\varphi$ can cross the level $a_1$ only upwards, hence at most once. If $\varphi<a_1$ on
+$(0,\infty)$, then $\kappa\varphi'>\varphi(\varphi+1-b)$ by \eqref{eq:ode}, and the right side tends to $a_1(1-a_2)>0$. Then
+$\varphi$ would grow at least like a multiple of $\log\kappa$, which contradicts $\varphi<a_1$. So there is a $\kappa_1$ with $\varphi<a_1$ on
+$(0,\kappa_1)$ and $\varphi>a_1$ on $(\kappa_1,\infty)$. On $(0,\kappa_1)$ we have $\varphi'>0$ as before, and
+$\varphi'(\kappa_1)>0$. On $(\kappa_1,\infty)$ the function $\varphi$ is larger than its limit $a_1$. So it has a largest value
+there, and $\varphi'$ has a zero $\kappa^*$. All zeros of $\varphi'$ in this interval are strict local maxima, so there is
+only one.
+\end{proof}
+
+\begin{lemma}\label{lem:derivative}
+Let $0<p<1$. Then $W_t(p)$ is a continuous function of $t\in[0,1]$, and for $0<t<1$
+\begin{equation}\label{eq:derivative}
+  \frac{\partial}{\partial t}W_t(p)=\frac1{1-t}\,\EE\bigl[\varphi(kS_t)-\varphi(kq);\,S_t>q\bigr],\qquad k=\frac1t-1,\quad q=q_t(p),
+\end{equation}
+where $\EE[Z;A]$ is the integral of $Z$ over the event $A$.
+\end{lemma}
+
+\begin{proof}
+Let $R=X_1+X_2$ and $U=X_1/R$. These two are independent, $R$ is a gamma variable with shape $b$, and $S_t=RV_t$ with
+$V_t=1-(1-t)U$. Let $g$ be the density of $R$. For $0<t\le1$ the variable $V_t$ takes values in $[t,1]$, so
+$\PP(S_t>q)=\EE\,\PP(R>q/V_t\mid U)$ and $\EE(S_t-q)_+$ are continuously differentiable functions of $t\in(0,1]$ and
+$q>0$, and we may differentiate under the expectation. Given $U$, the variable $S_t$ has the density $g(x/V_t)/V_t$, and
+$X_1=RU=S_tU/V_t$. Let $f_t$ be the density of $S_t$ and $e(x)=\EE[X_1\mid S_t=x]$. Then
+\begin{align*}
+  \frac{\partial}{\partial t}\PP(S_t>q)&=\EE\Bigl[g\Bigl(\frac q{V_t}\Bigr)\frac{qU}{V_t^2}\Bigr]=f_t(q)\,e(q),&
+  \frac{\partial}{\partial t}\EE(S_t-q)_+&=\EE[X_1;\,S_t>q],\\
+  \frac{\partial}{\partial q}\PP(S_t>q)&=-f_t(q),&
+  \frac{\partial}{\partial q}\EE(S_t-q)_+&=-\PP(S_t>q).
+\end{align*}
+By the first column and the implicit function theorem $q_t(p)$ has the derivative $e(q)$ with respect to $t$. With the second
+column the derivative of $W_t(p)$ is
+\begin{equation}\label{eq:general}
+  \EE[X_1;\,S_t>q]-\PP(S_t>q)\,e(q)=\EE\bigl[e(S_t)-e(q);\,S_t>q\bigr].
+\end{equation}
+Given $S_t=x$, the variable $tX_1/x$ has a density proportional to $u^{a_1-1}(1-u)^{a_2-1}e^{-ux/t-(1-u)x}$. So it is
+distributed like $U_{kx}$, and
+$e(x)=\frac xt\,\EE U_{kx}=\varphi(kx)/(kt)=\varphi(kx)/(1-t)$. This proves \eqref{eq:derivative}. Finally,
+$0\le S_t-X_2\le tX_1$, so $q_t(p)$ and $W_t(p)$ are continuous at $t=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spread}]
+(b) Let $\kappa^*$ be the number in Lemma~\ref{lem:phi}, and let
+\begin{equation}\label{eq:pzero}
+  p_0=\PP\bigl(X_2\le\kappa^*t/(1-t)\bigr).
+\end{equation}
+Let $p_0<p<1$ and $0<\tau\le t$. Since $S_\tau\ge X_2$, we have $q_\tau(p)\ge q_0(p)>\kappa^*t/(1-t)$, and therefore
+$(\frac1\tau-1)\,q_\tau(p)>\kappa^*$. Beyond $\kappa^*$ the function $\varphi$ is strictly decreasing. So the right side of
+\eqref{eq:derivative} is negative at $\tau$, and $W_\tau(p)$ is strictly decreasing for $\tau\in[0,t]$.
+
+(a) If $a_2\ge1$, then $\varphi$ is strictly increasing, and \eqref{eq:derivative} shows that $W_\tau(p)$ is increasing for
+$\tau\in[0,1]$, for every $p$.
+
+Now let $t=1$, with any shapes. By continuity we may assume $s>0$. We show that $q_1(p)-q_s(p)$ is a nondecreasing function of
+$p$. (This means that $S_s$ is smaller than $S_1$ in the dispersive order.) Since $W(p)=\int_p^1(F^{-1}(v)-F^{-1}(p))\,dv$, it follows that
+$W_s\le W_1$. Let $k=1/s-1>0$. The densities of $S_s$ and $S_1$ are
+\[
+  f_s(x)=\frac{x^{b-1}e^{-x}}{s^{a_1}\,\Gamma(b)}\,\EE e^{-kxU_0}\qquad\text{and}\qquad f_1(x)=\frac{x^{b-1}e^{-x}}{\Gamma(b)} .
+\]
+Let $c>0$ and $h(x)=f_s(x)/f_1(x+c)$ for $x>0$. The derivative of $\log\EE e^{-\kappa U_0}$ is $-\EE U_\kappa=-\varphi(\kappa)/\kappa$.
+Hence
+\[
+  \frac{x\,h'(x)}{h(x)}=\frac{(b-1)c}{x+c}-\varphi(kx).
+\]
+If $b\le1$, this is negative for all $x>0$. If $b>1$, it is positive for small $x$ and changes its sign exactly once. To see this,
+note that the first term decreases from $b-1$ to $0$. If $a_2\ge1$, then $\varphi$ is increasing. If $a_2<1$, then $\varphi$ is
+increasing until it reaches the level $a_1$, and from then on it stays above $a_1$, which is larger than $b-1$. So $h$ is decreasing, or
+first increasing and then decreasing, and the set where $h>1$ is an interval or empty. Consequently the function
+\[
+  D(x)=\PP(S_s\le x)-\PP(S_1\le x+c),\qquad D'(x)=f_1(x+c)\,(h(x)-1),
+\]
+first decreases, then increases, and then decreases again, where some of these parts may be missing. It is negative at $x=0$
+and tends to $0$ as $x\to\infty$. So $D$ changes its sign at most once, and then from $-$ to $+$.
+
+Suppose that $q_1(p_1)-q_s(p_1)>c>q_1(p_2)-q_s(p_2)$ for some $p_1<p_2$ and some $c$. The right side is not negative, because
+$S_s\le S_1$. So $c>0$. For $x_i=q_s(p_i)$ we have $x_1<x_2$, and $D(x_1)>0>D(x_2)$. This contradicts what we have shown.
+\end{proof}
+
+For the common shape $a=1/2$ the number $\kappa^*$ is about $3.40$. The bound \eqref{eq:pzero} is not sharp.
+Table~\ref{tab:W} shows an example.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccccc}
+\toprule
+$1-p$ & $0.5$ & $0.2$ & $0.1$ & $0.05$ & $0.02$ & $0.01$ & $0.001$ & $0.0001$\\
+\midrule
+$(1,4)$ & $2.8359$ & $3.1850$ & $3.3569$ & $3.4714$ & $3.5718$ & $3.6253$ & $3.7352$ & $3.7954$\\
+$(2,4)$ & $3.1181$ & $3.2654$ & $3.3650$ & $3.4514$ & $3.5449$ & $3.6012$ & $3.7238$ & $3.7900$\\
+\bottomrule
+\end{tabular}
+\caption{The quotient $W(p)/(1-p)$, that is, the mean excess over the $p$-quantile given that it is exceeded, for $a=1/2$ and the scales
+$(1,4)$ and $(2,4)$. The means of the two sums are $2.5$ and $3$.}
+\label{tab:W}
+\end{table}
+
+\begin{proof}[Proof of Corollary~\ref{cor:exact}]
+The right spread functions of $S_y$ and $S_x$ are $y_2W_s$ and $x_2W_t$. (a) By \cite[Proposition 3.1]{KX12} we have
+$S_y\ls S_x$. So the claim follows from \eqref{eq:FKM}. For (b) and (c) we use that $W_t(p)/(1-p)=\EE[S_t-q\mid S_t>q]$ with $q=q_t(p)$ tends
+to $1$ as $p\to1$, for every $t\in[0,1]$. This holds because for large $x$ the density of $S_t$ is asymptotic to a constant times a
+power of $x$ times $e^{-x}$. (b) If $y_2\le x_2$, then
+$y_2W_s\le x_2W_1$ by Theorem~\ref{thm:spread}(a). The converse follows from the limit for $p\to1$. (c) The order holds if and only if
+$x_2/y_2\ge W_s(p)/W_t(p)$ for all $p$. This quotient is a continuous positive function of $p\in(0,1)$ with finite limits at $0$
+and at $1$, and the limit at $1$ is $1$. So its supremum is finite, and by Theorem~\ref{thm:spread}(b) it is larger than $1$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc}
+\toprule
+$a$ & $K(\frac14,\frac12)$ & $K(\frac14,\frac34)$ & $K(\frac12,\frac34)$\\
+\midrule
+$1/4$ & $1.020$ & $1.016$ & $1.013$\\
+$1/2$ & $1.008$ & $1.006$ & $1.005$\\
+$3/4$ & $1.002$ & $1.002$ & $1.001$\\
+\bottomrule
+\end{tabular}
+\caption{How much larger the largest scale has to be, see Corollary~\ref{cor:exact}(c).}
+\label{tab:K}
+\end{table}
+
+\section{The star order}\label{sec:star}
+
+\begin{proposition}\label{prop:necessary}
+Let $\eta$ and $\theta$ be vectors of $n$ positive scales, and let the $X_i$ have the common shape $a>0$. If $S_\eta\ls S_\theta$, then
+\begin{equation}\label{eq:necessary}
+  \Bigl(\prod_{i=1}^n\eta_i\Bigr)^{1/n}\sum_{i=1}^n\frac1{\eta_i}\;\le\;\Bigl(\prod_{i=1}^n\theta_i\Bigr)^{1/n}\sum_{i=1}^n\frac1{\theta_i}.
+\end{equation}
+\end{proposition}
+
+Up to the factor $n$, the two sides are the quotients of the geometric and the harmonic mean of the scales.
+
+\begin{proof}
+Let $(D_1,\dots,D_n)$ have the Dirichlet distribution with parameters $a,\dots,a$. Writing the density of a sum of independent variables as
+an integral over a simplex we get the density
+\[
+  f_\theta(x)=\frac{x^{na-1}}{\Gamma(na)\prod_i\theta_i^a}\;\EE\exp\Bigl(-x\sum_{i=1}^n\frac{D_i}{\theta_i}\Bigr)\qquad(x>0)
+\]
+of $S_\theta$. Let $\sigma(\theta)=\sum_i1/\theta_i$. Since $\EE D_i=1/n$, integration gives, as $x\to0$,
+\[
+  F_\theta(x)=\frac{x^{na}}{\Gamma(na+1)\prod_i\theta_i^a}\Bigl(1-\frac{a\,\sigma(\theta)}{na+1}\,x+O(x^2)\Bigr).
+\]
+Let $c_0=\bigl(\prod_i\theta_i/\prod_i\eta_i\bigr)^{1/n}$. Then $F_\eta(x)$ and $F_\theta(c_0x)$ have the same leading term, and
+\[
+  F_\eta(x)-F_\theta(c_0x)=\frac{x^{na}}{\Gamma(na+1)\prod_i\eta_i^a}\Bigl(\frac a{na+1}\bigl(c_0\,\sigma(\theta)-\sigma(\eta)\bigr)x+O(x^2)\Bigr).
+\]
+The quotient $Q(u)=F_\theta^{-1}(u)/F_\eta^{-1}(u)$ of the quantiles tends to $c_0$ as $u\to0$. If \eqref{eq:necessary} is false, then
+$c_0\,\sigma(\theta)<\sigma(\eta)$. So $F_\eta(x)<F_\theta(c_0x)$ for all small $x>0$, which says that $Q(u)<c_0$ for all small
+$u>0$. Then $Q$ is not nondecreasing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:star}]
+Since $(30,10)$ majorizes $(20,20)$, and the other entries agree, $\theta$ majorizes $\eta$. We show that \eqref{eq:necessary} is
+false. The right side of \eqref{eq:necessary} divided by the left side is
+\[
+  \Bigl(\frac34\Bigr)^{1/n}\frac{n-2+\frac2{15}}{n-2+\frac1{10}}
+  \le\Bigl(1-\frac1{4n}\Bigr)\Bigl(1+\frac1{30n-57}\Bigr)\le\Bigl(1-\frac1{4n}\Bigr)\Bigl(1+\frac1{4n}\Bigr)<1 .
+\]
+Here we used Bernoulli's inequality $(1-\frac1{4n})^n\ge\frac34$, and $30n-57\ge4n$, which holds for $n\ge3$.
+\end{proof}
+
+For $n=2$ the right side of \eqref{eq:necessary} is $\sqrt{\theta_1/\theta_2}+\sqrt{\theta_2/\theta_1}$. It increases with the
+quotient of the larger and the smaller scale, in agreement with (B). For $n\ge3$ small scales that are the same on both sides dominate the two sums in
+\eqref{eq:necessary}, and then the geometric means decide.
+
+For $n=3$ and $a=1$ the failure can be checked with a pocket calculator. By partial fractions,
+\begin{align*}
+  F_\theta(x)&=1-\tfrac{45}{29}\,e^{-x/30}+\tfrac59\,e^{-x/10}-\tfrac1{261}\,e^{-x},\\
+  F_\eta(x)&=1-\bigl(\tfrac{360}{361}+\tfrac x{19}\bigr)e^{-x/20}-\tfrac1{361}\,e^{-x}
+\end{align*}
+for $\theta=(30,10,1)$ and $\eta=(20,20,1)$. With $c=0.9$ in \eqref{eq:cross} we get
+\[
+  F_\eta(1)=0.000322>0.000318=F_\theta(0.9)\qquad\text{and}\qquad F_\eta(5)=0.018390<0.018614=F_\theta(4.5).
+\]
+So the difference $F_\eta(x)-F_\theta(0.9x)$ is positive first and negative later. Table~\ref{tab:Q} shows the quotient of the quantiles.
+Its limits are $(3/4)^{1/3}=0.9086$ for $u\to0$ and $3/2$ for $u\to1$. The computed values fall until $u$ is about $0.03$ and rise after that.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccccc}
+\toprule
+$u$ & $10^{-5}$ & $0.001$ & $0.01$ & $0.03$ & $0.1$ & $0.5$ & $0.9$ & $0.99$ & $0.999$\\
+\midrule
+quotient & $0.9070$ & $0.9018$ & $0.8962$ & $0.8948$ & $0.8996$ & $0.9469$ & $1.0431$ & $1.1312$ & $1.1870$\\
+\bottomrule
+\end{tabular}
+\caption{The quotient $F_\theta^{-1}(u)/F_\eta^{-1}(u)$ for $a=1$, $\theta=(30,10,1)$ and $\eta=(20,20,1)$.}
+\label{tab:Q}
+\end{table}
+
+\section{What remains true}\label{sec:true}
+
+\emph{Two variables.} Let $X_1$ and $X_2$ have arbitrary shapes, and let $x_1\le x_2$ and $y_1\le y_2$ be positive scales. If
+$x_2/x_1\ge y_2/y_1$, then $y_1X_1+y_2X_2\ls x_1X_1+x_2X_2$, and the right spread order holds in the same direction if and only if the means are
+in this order. This is \cite[Proposition 3.1 and Lemma 4.1]{KX12}. The star order also follows from the proof of Lemma~\ref{lem:derivative}:
+the derivative of $\log q_t(p)$ with respect to $t$ is $e(q)/q=\EE U_{kq}/t$, and this decreases when $p$ increases, so $q_t(p_2)/q_t(p_1)$ decreases
+in $t$ for $p_1<p_2$. Together with Section~\ref{sec:spread} the result of \cite{KX12} shows which restriction on
+the shapes is needed for weak submajorization. In Zhao's theorem it is $1\le a_1\le a_2$.
+
+\begin{proposition}\label{prop:weak}
+Let $a_1\le a_2$. Then the following are equivalent.
+\begin{enumerate}
+\item[(i)] Whenever $x_1\le x_2$ and $y_1\le y_2$ are positive scales such that $(x_1,x_2)$ weakly submajorizes $(y_1,y_2)$, we have
+$y_1X_1+y_2X_2\lrs x_1X_1+x_2X_2$.
+\item[(ii)] $a_2\ge1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $a_2<1$, then (i) is false by Theorem~\ref{thm:spread}(b). Let $a_2\ge1$. We can raise the smaller scale up to the larger one by
+Theorem~\ref{thm:spread}(a). We can also raise the larger scale, for all shapes. To see this, let $S=y_1X_1+zX_2$ with $z\ge y_1$. As in the
+proof of Lemma~\ref{lem:derivative}, the derivative of the right spread function with respect to $z$ is given by the right side of \eqref{eq:general}, now with
+$S$ in place of $S_t$ and with $e(x)=\EE[X_2\mid S=x]=\frac xz\,(1-\EE U_\kappa)$, where $\kappa=(\frac1{y_1}-\frac1z)x$. Since $\EE U_\kappa$ does not increase with $\kappa$, the
+function $e$ is increasing, and the derivative is not negative.
+
+If $x_1\ge y_1$, then we raise $y_2$ to $x_2$ and after that $y_1$ to $x_1$. If $x_1<y_1$, then let $z=y_1+y_2-x_1$, so that
+$y_2<z\le x_2$. The means of $x_1X_1+zX_2$ and $y_1X_1+y_2X_2$ differ by $(a_2-a_1)(y_1-x_1)\ge0$, and $z/x_1>y_2/y_1$. So
+$y_1X_1+y_2X_2\lrs x_1X_1+zX_2$ by \cite[Lemma 4.1]{KX12}, and we raise $z$ to $x_2$.
+\end{proof}
+
+\emph{More variables.} Let the $X_i$ have the common shape $a\ge1$. If $\theta$ weakly submajorizes $\eta$, then $S_\eta\lrs S_\theta$ for every $n$
+\cite[Theorem 4.2]{KX11}. If $\theta$ majorizes $\eta$, then the means are equal, and so $S_\eta$ is also smaller in the Lorenz order. Moreover, the distribution functions cross exactly once if $\theta$ is not a
+permutation of $\eta$ \cite{Yu17}. By Theorem~\ref{thm:star} this cannot be strengthened to the star order. If all entries of $\eta$ are equal, then
+$S_\eta\ls S_\theta$ holds for all $n$ and all shapes, even for different ones \cite{Yu09}.
+
+\section{Programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python and need no other packages. The proofs do
+not use them.
+
+The program \file{verify.py} uses only whole numbers and fractions and encloses the values of the exponential function between
+fractions. For $a=1/2$ and the five pairs of scale vectors in the file \file{examples.json} it proves that the right spread function of the
+sum with the larger scales is smaller at some $p$. One of them is the pair in Table~\ref{tab:W}. It checks the shape of $\varphi$ in
+Lemma~\ref{lem:phi} at $160$ points for eight pairs of shapes, the two formulas and the four numbers for $a=1$ in Section~\ref{sec:star}, and the
+inequality in the proof of Theorem~\ref{thm:star} for $n\le400$.
+
+The program \file{second\_check.py} shares no code with the first one and works with numerical integration. It computes the
+three tables, compares \eqref{eq:derivative} with difference quotients, and tests Theorem~\ref{thm:spread}(a) and
+Proposition~\ref{prop:weak} on examples.
+
+\section{Open questions}
+
+\begin{enumerate}
+\item[1.] Let $n\ge3$. Which condition on $\theta$ and $\eta$ is necessary and sufficient for $S_\eta\ls S_\theta$? By
+Proposition~\ref{prop:necessary} the quotient of the geometric and the harmonic mean must not be smaller for $\theta$ than for
+$\eta$. The same is true for the coefficient of variation, because the star order implies the Lorenz order.
+\item[2.] How large can the number $K(s,t)$ in Corollary~\ref{cor:exact} be, for all $s$, $t$ and $a$?
+\item[3.] Let $n\ge3$ and $a<1$. Which condition on $\theta$ and $\eta$ implies $S_\eta\lrs S_\theta$?
+\end{enumerate}
+In \cite{KX11} it is also asked whether the right spread order extends to sums of other variables, such as uniform, Weibull and
+Pareto variables. We do not discuss this here.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{DP}
+P. Diaconis and M. D. Perlman, Bounds for tail probabilities of weighted sums of independent gamma random variables, in:
+\emph{Topics in Statistical Dependence}, IMS Lecture Notes Monogr. Ser. 16, Inst. Math. Statist., Hayward, CA, 1990, 147-166.
+\href{https://doi.org/10.1214/lnms/1215457557}{doi:10.1214/lnms/1215457557}.
+
+\bibitem{Er}
+L. Eriksson, How often can majorized gamma sums cross?, preprint, AIRR.SCIENCE, ARR-2026-4N0DT1N5T795YA71, version 1, 24 December
+2026. \url{https://airr.science/papers/ARR-2026-4N0DT1N5T795YA71/}.
+
+\bibitem{FKM}
+J. M. Fern\'andez-Ponce, S. C. Kochar, and J. Mu\~noz-Perez, Partial orderings of distributions based on right-spread
+functions, \emph{J. Appl. Probab.} \textbf{35} (1998), 221-228.
+\href{https://doi.org/10.1239/jap/1032192565}{doi:10.1239/jap/1032192565}.
+
+\bibitem{KK}
+B.-E. Khaledi and S. Kochar, A review on convolutions of gamma random variables, in: \emph{Stochastic Orders in Reliability and
+Risk}, Lecture Notes in Statist. 208, Springer, New York, 2013, 199-217. The number of the remark is from the author's copy.
+\href{https://doi.org/10.1007/978-1-4614-6892-9_10}{doi:10.1007/978-1-4614-6892-9\_10}.
+
+\bibitem{KX10}
+S. Kochar and M. Xu, On the right spread order of convolutions of heterogeneous exponential random variables, \emph{J.
+Multivariate Anal.} \textbf{101} (2010), 165-176. \href{https://doi.org/10.1016/j.jmva.2009.07.001}{doi:10.1016/j.jmva.2009.07.001}.
+
+\bibitem{KX11}
+S. Kochar and M. Xu, The tail behavior of the convolutions of gamma random variables, \emph{J. Statist. Plann. Inference}
+\textbf{141} (2011), 418-428. \href{https://doi.org/10.1016/j.jspi.2010.06.019}{doi:10.1016/j.jspi.2010.06.019}.
+
+\bibitem{KX12}
+S. Kochar and M. Xu, Some unified results on comparing linear combinations of independent gamma random variables,
+\emph{Probab. Engrg. Inform. Sci.} \textbf{26} (2012), 393-404.
+\href{https://doi.org/10.1017/S0269964812000071}{doi:10.1017/S0269964812000071}.
+
+\bibitem{SS}
+M. Shaked and J. G. Shanthikumar, Two variability orders, \emph{Probab. Engrg. Inform. Sci.} \textbf{12} (1998), 1-23.
+
+\bibitem{Yu09}
+Y. Yu, Stochastic ordering of exponential family distributions and their mixtures, \emph{J. Appl. Probab.} \textbf{46}
+(2009), 244-254. \href{https://arxiv.org/abs/0909.4570}{arXiv:0909.4570}.
+
+\bibitem{Yu17}
+Y. Yu, On the unique crossing conjecture of Diaconis and Perlman on convolutions of gamma random variables, \emph{Ann. Appl.
+Probab.} \textbf{27} (2017), 3893-3910. \href{https://arxiv.org/abs/1607.02689}{arXiv:1607.02689}.
+
+\bibitem{Zhao}
+P. Zhao, Some new results on convolutions of heterogeneous gamma random variables, \emph{J. Multivariate Anal.} \textbf{102}
+(2011), 958-976. \href{https://doi.org/10.1016/j.jmva.2011.01.013}{doi:10.1016/j.jmva.2011.01.013}.
+
+\end{thebibliography}
+
+\end{document}

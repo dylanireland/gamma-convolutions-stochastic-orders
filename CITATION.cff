@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Two questions of Kochar and Xu on weighted sums of gamma variables"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Kochar and Xu proved in 2011 when two weighted sums of two independent gamma variables with a common shape are
+  ordered in the right spread order (for shapes from 1 on) and in the star order, and asked about shapes below 1
+  and about three or more summands. This repository has a paper that answers both questions with no and two
+  programs that check the examples and the tables. Not peer reviewed. The programs are under the MIT License. The
+  paper, the data and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - gamma distribution
+  - convolution
+  - right spread order
+  - excess wealth order
+  - star order
+  - majorization
