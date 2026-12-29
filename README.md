@@ -63,7 +63,7 @@ inequality behind the second answer for up to 400 summands.
     python3 second_check.py
 
 This takes about half a minute. It shares no code with the first program, works with numerical integration, and computes
-the tables of the paper. Both programs run on GitHub after every change.
+the tables of the paper.
 
 The programs cover examples. That the statements hold for all shapes below 1, all pairs of weights and all numbers of
 summands rests on the proofs, which do not use them.
