@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.11874](https://hexagonmath.org/2612.11874).
 
 In 2010 and 2011 S. Kochar and M. Xu compared weighted sums of random quantities and asked how far two of their
 theorems reach [1, 2]. The paper in this repository, [paper.tex](paper.tex), answers both questions with no and says
